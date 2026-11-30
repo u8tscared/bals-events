@@ -336,6 +336,15 @@ textarea.inp { min-height: 96px; resize: vertical; }
 .scrim.on { opacity: 1; pointer-events: auto; }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(480px, 100%); background: var(--cream); z-index: 100; transform: translateX(104%); transition: transform .5s var(--ease); display: flex; flex-direction: column; box-shadow: -30px 0 60px -20px rgba(0, 0, 0, .35); }
 .drawer.on { transform: none; }
+/* Growth Gusto, discreet, at the top right of every booking / ordering / quote surface */
+.tag-row { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+.gg-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 4px; border-radius: 999px; text-decoration: none; background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px var(--line); opacity: .82; transition: opacity .25s, transform .3s var(--ease); flex: none; }
+.gg-tag:hover, .gg-tag:focus-visible { opacity: 1; transform: translateY(-1px); }
+.gg-tag .mk { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: #fffdf8; box-shadow: inset 0 0 0 1.2px #dccfb8; }
+.gg-tag .mk svg { display: block; }
+.gg-tag b { font: 800 13px/1 "Bricolage Grotesque", var(--body), system-ui, sans-serif; font-variation-settings: "opsz" 96, "wdth" 88; letter-spacing: -.04em; color: #2a2340; white-space: nowrap; }
+.gg-tag b i { font-style: normal; color: #5b2bff; }
+.dr-h .gg-tag { margin-left: auto; }
 .dr-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
 .dr-h h3 { font-size: 26px; }
 .x { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--white); display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--line); }
@@ -448,6 +457,9 @@ textarea.inp { min-height: 96px; resize: vertical; }
   .fc .btn { font-size: 13px; padding-inline: 8px; white-space: nowrap; }
   .fc .btn .lg { display: none; }
   .seg { display: flex; width: 100%; }
+  .tag-row .seg { width: auto; flex: 1 1 auto; }
+  .dr-h .gg-tag b { display: none; }
+  .dr-h .gg-tag { padding: 4px; }
   .seg button { flex: 1; padding: 10px 8px; font-size: 13.5px; white-space: nowrap; }
   .kick { font-size: 11.5px; letter-spacing: .22em; }
   .pc .bd { padding: 12px 12px 10px; }
