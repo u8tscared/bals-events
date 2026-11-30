@@ -456,11 +456,12 @@ textarea.inp { min-height: 96px; resize: vertical; }
   .fc .pp b { font-size: 24px; }
   .fc .btn { font-size: 13px; padding-inline: 8px; white-space: nowrap; }
   .fc .btn .lg { display: none; }
-  .seg { display: flex; width: 100%; }
+  .seg { display: flex; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
   .tag-row .seg { width: auto; flex: 1 1 auto; }
   .dr-h .gg-tag b { display: none; }
   .dr-h .gg-tag { padding: 4px; }
-  .seg button { flex: 1; padding: 10px 8px; font-size: 13.5px; white-space: nowrap; }
+  .seg button { flex: 1 0 auto; padding: 10px 12px; font-size: 13.5px; white-space: nowrap; }
   .kick { font-size: 11.5px; letter-spacing: .22em; }
   .pc .bd { padding: 12px 12px 10px; }
   .pc h3 { font-size: 16px; }

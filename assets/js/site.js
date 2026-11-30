@@ -84,7 +84,7 @@
   let seg = "box";
   function drawShop() {
     const L = seg === "box" ? B.box : B.epicerie.filter((x) => x.c === seg);
-    $("#shop").innerHTML = L.map((x) => `<article class="pc${seg !== "box" ? " pk" : ""} rv"><div class="im"><img src="assets/img/${x.img}.webp" alt="${esc(x.t)}" loading="lazy">${x.tag ? `<span class="tg c">${esc(x.tag)}</span>` : ""}</div>
+    $("#shop").innerHTML = L.map((x) => `<article class="pc${seg === "salee" || seg === "sucree" ? " pk" : ""} rv"><div class="im"><img src="assets/img/${x.img}.webp" alt="${esc(x.t)}" loading="lazy">${x.tag ? `<span class="tg c">${esc(x.tag)}</span>` : ""}</div>
       <div class="bd">${x.m ? `<span class="mk">${esc(x.m)}</span>` : ""}<h3>${esc(x.t)}</h3>${x.d ? `<p>${esc(x.d)}</p>` : ""}</div>
       <div class="pf"><b>${x.from ? "<small>dès</small>" : ""}${eur(x.p)}</b><button class="add" data-add="${x.id}" aria-label="Ajouter ${esc(x.t)}">${ico("plus")}</button></div></article>`).join("");
     watchRv();
