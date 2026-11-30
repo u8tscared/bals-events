@@ -1,0 +1,102 @@
+/* BAL'S : la carte, les formules traiteur, les box et l'épicerie (relevés sur bals-events.com et la carte du restaurant, 30/11/2026).
+   Un id par article : c'est lui que Growth Gusto reconnaît quand la commande arrive. h = halal, v = végétarien, p = avec ou sans piment. */
+window.BALS = {
+  name: "BAL'S",
+  addr: "16 rue Général Plessier, 69002 Lyon",
+  tel: "06 15 08 43 71",
+  telHref: "+33615084371",
+  insta: "https://www.instagram.com/bals_events/",
+  fb: "https://www.facebook.com/balsevents",
+  /* 0 = dimanche … 6 = samedi ; services [début, fin] */
+  hours: { 2: [["11:00", "15:00"], ["19:00", "22:00"]], 3: [["11:00", "15:00"], ["19:00", "22:00"]], 4: [["11:00", "15:00"], ["19:00", "22:00"]], 5: [["11:00", "15:00"], ["19:00", "22:00"]], 6: [["11:00", "15:00"], ["19:00", "22:00"]] },
+
+  carte: [
+    { k: "entrees", t: "Entrées", s: "Avec ou sans piment, comme vous l'aimez", items: [
+      { id: "bal-e-jour", t: "Entrée du jour", d: "Selon le marché et l'humeur de la cheffe.", p: 13 },
+      { id: "bal-e-toast", t: "Toast de rillettes de poulet boucané", d: "Rillettes maison, pain grillé, pickles créoles.", p: 12, f: "h" },
+      { id: "bal-e-accras-morue", t: "Accras de morue", d: "Les 7, dorés minute, sauce chien.", p: 12.8, f: "p" },
+      { id: "bal-e-accras-crevettes", t: "Accras de crevettes", d: "Les 7, crevettes, cives et piment doux.", p: 12.8, f: "p" },
+      { id: "bal-e-accras-legumes", t: "Accras de légumes", d: "Les 7, légumes du moment.", p: 12.8, f: "v p" },
+      { id: "bal-e-pates", t: "Petits pâtés créoles", d: "Les 7, feuilletés à la viande épicée.", p: 10.8, f: "p" },
+    ] },
+    { k: "bokits", t: "Bokits", s: "Pain frit, salade, tomate", items: [
+      { id: "bal-b-signature", t: "Bokit Signature", d: "La suggestion de la cheffe : demandez-nous celui du jour.", p: 14.8, star: 1 },
+      { id: "bal-b-boucane", t: "Bokit poulet boucané", d: "Poulet fumé au bois, sauce chien.", p: 11.8, f: "h" },
+      { id: "bal-b-roussi", t: "Bokit poulet roussi", d: "Poulet mijoté à la créole.", p: 10.8, f: "h" },
+      { id: "bal-b-morue", t: "Bokit morue", d: "Chiquetaille de morue.", p: 11.8 },
+      { id: "bal-b-hache", t: "Bokit viande hachée", d: "Bœuf épicé, oignons.", p: 10.8 },
+      { id: "bal-b-thon", t: "Bokit thon mayo", d: "Thon, mayonnaise maison.", p: 10.8 },
+      { id: "bal-b-dinde", t: "Bokit jambon de dinde", d: "Jambon de dinde, fromage.", p: 10.8 },
+      { id: "bal-b-nwel", t: "Bokit jambon nwel", d: "De novembre à janvier : le jambon de Noël des Antilles.", p: 12.8, tag: "Saison" },
+    ] },
+    { k: "bowls", t: "Bowls", s: "Riz ou riz haricots rouges, tomate, maïs", items: [
+      { id: "bal-w-boucane", t: "Bowl poulet boucané", d: "Le préféré de nos habitués.", p: 14.8, f: "h" },
+      { id: "bal-w-roussi", t: "Bowl poulet roussi", d: "Poulet mijoté, sauce créole.", p: 12.8, f: "h" },
+      { id: "bal-w-morue", t: "Bowl morue", d: "Chiquetaille de morue, avocat.", p: 14.8 },
+      { id: "bal-w-hache", t: "Bowl viande hachée", d: "Bœuf épicé, oignons confits.", p: 11.8 },
+      { id: "bal-w-vege", t: "Bowl végétarien", d: "Légumes rôtis, banane plantain.", p: 11.8, f: "v" },
+      { id: "bal-w-nwel", t: "Bowl jambon nwel", d: "De novembre à janvier.", p: 14.8, tag: "Saison" },
+      { id: "bal-w-jour", t: "Bowl du jour", d: "Composé chaque matin.", p: 14.8 },
+    ] },
+    { k: "plats", t: "Plats", s: "Servis avec un accompagnement", items: [
+      { id: "bal-p-jour", t: "Plat du jour", d: "Ce que la cheffe a mis au feu ce matin.", p: 20.8 },
+      { id: "bal-p-colombo", t: "Colombo de poulet", d: "Poulet, légumes, épices colombo.", p: 21.8, f: "h", star: 1 },
+      { id: "bal-p-boucane", t: "Cuisse de poulet boucané", d: "Fumée au bois, sauce chien.", p: 20.8, f: "h" },
+      { id: "bal-p-curry", t: "Patate au curry rouge", d: "Patate douce, lait de coco, curry rouge.", p: 18.8, f: "v" },
+      { id: "bal-p-dombres", t: "Dombrés de crevettes au lait de coco", d: "Petites boulettes de farine, crevettes, coco.", p: 21.8 },
+    ] },
+    { k: "accomp", t: "Accompagnements", s: "Pour compléter", items: [
+      { id: "bal-a-jour", t: "Accompagnement du jour", p: 5 },
+      { id: "bal-a-riz", t: "Riz", p: 3.5, f: "v" },
+      { id: "bal-a-rizharicots", t: "Riz haricots rouges", p: 4.5, f: "v" },
+      { id: "bal-a-banane", t: "Banane plantain", p: 4.5, f: "v" },
+      { id: "bal-a-patatedouce", t: "Frites de patate douce", p: 4.5, f: "v" },
+      { id: "bal-a-frites", t: "Frites de pommes de terre", p: 4.5, f: "v" },
+    ] },
+    { k: "desserts", t: "Desserts", s: "La douceur des îles", items: [
+      { id: "bal-d-jour", t: "Dessert du jour", p: 8.8 },
+      { id: "bal-d-blanc", t: "Blanc-manger coco", d: "Le classique, coulis maison.", p: 7.8, f: "v", star: 1 },
+      { id: "bal-d-salade", t: "Salade de fruits", d: "Fruits exotiques du moment.", p: 7.8, f: "v" },
+      { id: "bal-d-glace", t: "Glace 2 boules", d: "Parfums du moment.", p: 7.8, f: "v" },
+      { id: "bal-d-moelleux", t: "Gâteau moelleux", d: "Coco, ananas ou banane.", p: 8.8, f: "v" },
+      { id: "bal-d-gourmand", t: "Café ou thé gourmand", d: "Avec trois mignardises créoles.", p: 9.8 },
+    ] },
+  ],
+
+  formules: [
+    { id: "buffet", t: "Buffet antillais", min: 30, pp: 25, img: "buffet-champetre", d: "Accras, mini bokits, dombrés, colombo, flan coco, gâteau à l'ananas." },
+    { id: "cocktail", t: "Cocktail dînatoire", min: 40, pp: 18, img: "buffet-pro", d: "Bouchées antillaises : accras, boudin créole, petits pâtés, brochettes créoles." },
+    { id: "assis", t: "Repas assis", min: 20, pp: 35, img: "mariage", d: "Entrée, plat et dessert au choix : accras, colombo de poulet, flan coco…" },
+    { id: "street", t: "Street food", min: 50, pp: 22, img: "buffet-salon", d: "Un stand avec bokits, frites de patate douce et boissons tropicales." },
+  ],
+  options: [
+    { id: "anim", t: "Animation culinaire en direct", pp: 5 },
+    { id: "boissons", t: "Boissons (punch, jus tropicaux, softs)", pp: 3 },
+    { id: "service", t: "Personnel de service", devis: 1 },
+    { id: "deco", t: "Décoration et ambiance créole", devis: 1 },
+    { id: "vaisselle", t: "Location de vaisselle", devis: 1 },
+  ],
+
+  box: [
+    { id: "bal-x-accras", t: "Box Accras", d: "Accras de morue ou de légumes, solo 7, duo 14 ou groupe 21 pièces.", p: 11, img: "p-box-accras", from: 1 },
+    { id: "bal-x-minibokits", t: "Box 15 mini bokits", d: "Poulet, morue et viande hachée, à partager.", p: 30, img: "p-box-mini-bokits" },
+    { id: "bal-x-petitcreole", t: "Box Petit créole", d: "Petits pâtés doudou, accras, dessert.", p: 27, img: "p-box-petit-creole" },
+    { id: "bal-x-decouverte", t: "Box Découverte", d: "Accras, mini bokits, boisson et dessert pour deux.", p: 34.9, img: "hero-apero-sm" },
+    { id: "bal-x-ptidej", t: "Box petit-déjeuner créole", d: "Brioche, confiture, jus antillais. Cinq parfums.", p: 34.9, img: "p-box-ptidej" },
+    { id: "bal-x-affermit", t: "Box Affermit", d: "Entrée au choix, mini bokits, boisson, dessert. Pour 4.", p: 74.9, img: "plats-table" },
+    { id: "bal-x-complet", t: "Box Complet", d: "Entrées, plats, desserts, punch et jus antillais. Pour 6 à 8.", p: 119.9, img: "buffet-chafing" },
+  ],
+  epicerie: [
+    { id: "bal-g-chien", t: "Sauce chien traditionnelle", m: "Dame Besson", p: 6.5, img: "p-sauce-chien", c: "salee" },
+    { id: "bal-g-creoline", t: "Sauce Créoline", m: "Dame Besson", p: 5.95, img: "p-creoline", c: "salee" },
+    { id: "bal-g-colombo", t: "Poudre de colombo", m: "Tonton Clément", p: 4.1, img: "p-colombo-poudre", c: "salee" },
+    { id: "bal-g-pcolombo", t: "Pâte à colombo", m: "Chaleur créole", p: 3.9, img: "p-colombo-pate", c: "salee" },
+    { id: "bal-g-achards", t: "Achards de légumes", m: "Chaleur créole", p: 4.95, img: "p-achards", c: "salee" },
+    { id: "bal-g-toco", t: "Pâte de piment rouge", m: "Toco", p: 6.9, img: "p-piment-toco", c: "salee" },
+    { id: "bal-g-coffret3", t: "Coffret 3 forces de piment", m: "Toco", p: 19.9, img: "p-coffret-3-forces", c: "salee" },
+    { id: "bal-g-enfer", t: "Coffret 3 piments L'Enfer", m: "Toco", p: 19.9, img: "p-coffret-enfer", c: "salee" },
+    { id: "bal-g-rillettes", t: "Rillettes de poulet boucané", m: "Le Poulet Boucané", p: 8, img: "p-rillettes", c: "salee" },
+    { id: "bal-g-tamarin", t: "Confiture de tamarin", m: "M'Amour", p: 4.8, img: "p-confiture-tamarin", c: "sucree" },
+    { id: "bal-g-blanc", t: "Blanc-manger coco", m: "Chaleur créole", p: 2.95, img: "p-blanc-manger", c: "sucree" },
+  ],
+};
