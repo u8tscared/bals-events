@@ -15,6 +15,7 @@
   const DAYS = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
   const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   const ALL = new Map(); [...B.carte.flatMap((c) => c.items), ...B.box, ...B.epicerie].forEach((x) => ALL.set(x.id, x));
+  const vis = (L) => L.filter((x) => !x.off);
 
   /* ───── toast ───── */
   let tt; const toast = (m) => { const t = $("#toast"); $("span", t).textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); };
@@ -26,15 +27,17 @@
     for (let i = 1; i < 8; i++) { const d = new Date(now); d.setDate(d.getDate() + i); const s = B.hours[d.getDay()]; if (s) return { open: false, t: `Fermé · ouvre ${i === 1 ? "demain" : DAYS[d.getDay()].toLowerCase()} à ${hmFr(mins(s[0][0]))}` }; }
     return { open: false, t: "Fermé" };
   }
-  (function () { const s = openState(), el = $("#openNow"); $(".dot", el).classList.toggle("off", !s.open); $("span", el).textContent = s.t; })();
+  function drawOpen() { const s = openState(), el = $("#openNow"); $(".dot", el).classList.toggle("off", !s.open); $("span", el).textContent = s.t; }
+  drawOpen();
   $("#yr").textContent = new Date().getFullYear();
 
   /* horaires */
-  (function () {
+  function drawHours() {
     const td = new Date().getDay(), order = [1, 2, 3, 4, 5, 6, 0];
     $("#hours").innerHTML = order.map((d) => { const s = B.hours[d]; const t = s ? s.map(([a, b]) => `${hmFr(mins(a))}–${hmFr(mins(b))}`).join(" · ") : d === 0 ? "1 dimanche par mois, 10h30–15h" : d === 1 ? "Sur réservation" : "Fermé";
       return `<li class="${d === td ? "td" : ""} ${s ? "" : "cl"}"><span>${DAYS[d]}</span><span>${t}</span></li>`; }).join("");
-  })();
+  }
+  drawHours();
 
   /* ruban */
   (function () { const w = ["Bokits", "Accras de morue", "Colombo de poulet", "Dombrés de crevettes", "Blanc-manger coco", "Bowls", "Poulet boucané", "Punch coco", "Banane plantain", "Sauce chien"]; const h = w.map((x) => `<span>${x}</span>`).join(""); $("#ribbon").innerHTML = h + h; })();
@@ -59,6 +62,7 @@
   const total = () => Object.entries(CART).reduce((s, [id, q]) => s + (ALL.get(id) ? ALL.get(id).p * q : 0), 0);
   function badge() { const n = count(); $$("[data-count]").forEach((e) => { e.textContent = n; e.classList.toggle("on", n > 0); }); }
   function add(id, btn) {
+    const it = ALL.get(id); if (!it || it.off || it.out) return;
     CART[id] = (CART[id] || 0) + 1; saveCart(); badge();
     const x = ALL.get(id); toast(`${x.t} ajouté à votre commande`);
     $$(".cartbtn").forEach((c) => { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); });
@@ -70,12 +74,12 @@
   /* ───── la carte ───── */
   let curCat = B.carte[0].k;
   const tagH = (x) => (x.f || "").split(" ").filter(Boolean).map((f) => (f === "h" ? `<span class="tg">Halal</span>` : f === "v" ? `<span class="tg v">Végé</span>` : `<span class="tg p">Piment</span>`)).join("") + (x.tag ? `<span class="tg s">${esc(x.tag)}</span>` : "") + (x.star ? `<span class="tg c">Coup de cœur</span>` : "");
-  function drawTabs() { $("#tabs").innerHTML = B.carte.map((c) => `<button class="tab${c.k === curCat ? " on" : ""}" role="tab" aria-selected="${c.k === curCat}" data-cat="${c.k}">${esc(c.t)}<small>${c.items.length}</small></button>`).join(""); }
+  function drawTabs() { $("#tabs").innerHTML = B.carte.filter((c) => vis(c.items).length).map((c) => `<button class="tab${c.k === curCat ? " on" : ""}" role="tab" aria-selected="${c.k === curCat}" data-cat="${c.k}">${esc(c.t)}<small>${vis(c.items).length}</small></button>`).join(""); }
   function drawCat() {
-    const c = B.carte.find((x) => x.k === curCat);
-    $("#cat").innerHTML = `<div class="cat-h"><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p></div><div class="dishes">${c.items.map((x) => `
-      <div class="dish${x.star ? " star" : ""}"><span class="tt">${esc(x.t)} ${tagH(x)}</span>${x.d ? `<span class="ds">${esc(x.d)}</span>` : ""}<span class="pr">${eur(x.p)}</span>
-      <button class="add" data-add="${x.id}" aria-label="Ajouter ${esc(x.t)}">${ico("plus")}</button></div>`).join("")}</div>`;
+    let c = B.carte.find((x) => x.k === curCat && vis(x.items).length); if (!c) { c = B.carte.find((x) => vis(x.items).length) || B.carte[0]; curCat = c.k; }
+    $("#cat").innerHTML = `<div class="cat-h"><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p></div><div class="dishes">${vis(c.items).map((x) => `
+      <div class="dish${x.star ? " star" : ""}${x.out ? " is-out" : ""}" data-dish="${x.id}"><span class="tt">${esc(x.t)} ${tagH(x)}${x.out ? `<span class="tg out">Épuisé</span>` : ""}${x.gx ? `<span class="tg c">Nouveau</span>` : ""}</span>${x.d ? `<span class="ds">${esc(x.d)}</span>` : ""}<span class="pr">${eur(x.p)}</span>
+      ${x.out ? "" : `<button class="add" data-add="${x.id}" aria-label="Ajouter ${esc(x.t)}">${ico("plus")}</button>`}</div>`).join("")}</div>`;
   }
   $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (!b) return; curCat = b.dataset.cat; drawTabs(); drawCat(); b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); });
   drawTabs(); drawCat();
@@ -83,10 +87,10 @@
   /* ───── boutique ───── */
   let seg = "box";
   function drawShop() {
-    const L = seg === "box" ? B.box : B.epicerie.filter((x) => x.c === seg);
+    const L = vis(seg === "box" ? B.box : B.epicerie.filter((x) => x.c === seg));
     $("#shop").innerHTML = L.map((x) => `<article class="pc${seg === "salee" || seg === "sucree" ? " pk" : ""} rv"><div class="im"><img src="assets/img/${x.img}.webp" alt="${esc(x.t)}" loading="lazy">${x.tag ? `<span class="tg c">${esc(x.tag)}</span>` : ""}</div>
       <div class="bd">${x.m ? `<span class="mk">${esc(x.m)}</span>` : ""}<h3>${esc(x.t)}</h3>${x.d ? `<p>${esc(x.d)}</p>` : ""}</div>
-      <div class="pf"><b>${x.from ? "<small>dès</small>" : ""}${eur(x.p)}</b><button class="add" data-add="${x.id}" aria-label="Ajouter ${esc(x.t)}">${ico("plus")}</button></div></article>`).join("");
+      <div class="pf"><b>${x.from ? "<small>dès</small>" : ""}${eur(x.p)}</b>${x.out ? `<span class="tg out">Épuisé</span>` : `<button class="add" data-add="${x.id}" aria-label="Ajouter ${esc(x.t)}">${ico("plus")}</button>`}</div></article>`).join("");
     watchRv();
   }
   $("#seg").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; seg = b.dataset.s; $$("#seg button").forEach((x) => x.classList.toggle("on", x === b)); drawShop(); });
@@ -161,7 +165,7 @@
     const items = Object.entries(CART).filter(([id, q]) => q > 0 && ALL.get(id)).map(([id, q]) => ({ id, name: ALL.get(id).t, price: ALL.get(id).p, q }));
     const fee = DR.mode === "livraison" ? 3.5 : 0;
     const r = await GGLink.send("commande", { mode: DR.mode, day: DR.day, slot: hm(DR.slot), name, phone: tel, addr, note: $("#oNote").value.trim(), items, fee, total: Math.round((total() + fee) * 100) / 100 });
-    if (!r.ok) { btn.disabled = false; btn.textContent = "Réessayer"; return toast("Le réseau ne répond pas. Réessayez, ou appelez-nous au 06 15 08 43 71."); }
+    if (!r.ok) { btn.disabled = false; btn.textContent = "Réessayer"; return toast(r.err || "Le réseau ne répond pas. Réessayez, ou appelez-nous au 06 15 08 43 71."); }
     const d = new Date(DR.day + "T12:00:00");
     Object.keys(CART).forEach((k) => delete CART[k]); saveCart(); badge(); DR.step = 3;
     $("#drT").textContent = "Merci !";
@@ -257,6 +261,29 @@
   function closeModal() { $("#modal").classList.remove("on"); if (!DR.open) scrim.classList.remove("on"); }
 
   function GG_MARK(s) { return `<svg viewBox="-2 -2 100 100" width="${s}" height="${s}" aria-hidden="true"><g transform="translate(-2 -2.33)" fill="none"><g transform="translate(4 4.67)" stroke="#C9B9FF"><path d="M86 16H50A34 34 0 0 0 25.96 74.04" stroke-width="14"/><path d="M40.5 83.5 80 44M52 42h30v30" stroke-width="12.5"/></g><g stroke="#5B2BFF"><path d="M86 16H50A34 34 0 0 0 25.96 74.04" stroke-width="14"/><path d="M40.5 83.5 80 44M52 42h30v30" stroke-width="12.5"/></g></g></svg>`; }
+
+  /* ───── Growth Gusto : la carte, la boutique, les horaires et l'annonce suivent l'app (w/gg-site-kit.js) ─────
+     Démo (<meta name="gg-demo">) : ce que la démo de BAL'S montre, en direct pendant le rendez-vous. En direct (<meta name="gg-r">) : ce que
+     BAL'S règle dans Growth Gusto ; la réservation se fait sur sa page Growth Gusto, dans le site. */
+  function ggSync(d) {
+    const r = GGKit.match([...B.carte.map((c) => c.items), B.box, B.epicerie], d);
+    if (r.ok) {
+      B.carte.forEach((c) => { c.items = c.items.filter((x) => !x.gx); });
+      r.extra.forEach((g) => {
+        let c = B.carte.find((x) => x.t.toLowerCase() === String(g.cat).toLowerCase()) || B.carte.find((x) => x.k === "gg-new");
+        if (!c) { c = { k: "gg-new", t: "Nouveautés", s: "Tout juste à la carte", items: [] }; B.carte.push(c); }
+        const x = { ...g, gx: 1, f: g.veg ? "v" : "" }; c.items.push(x); ALL.set(x.id, x);
+      });
+      Object.keys(CART).forEach((k) => { const x = ALL.get(k); if (!x || x.off || x.out) delete CART[k]; }); saveCart(); badge();
+      drawTabs(); drawCat(); drawShop(); $$("#shop .rv").forEach((el) => el.classList.add("in"));
+    }
+    if (!d.guess && d.hours && Object.values(d.hours).some((L) => L.length)) {
+      B.hours = Object.fromEntries(Object.entries(d.hours).filter(([, L]) => L.length)); drawOpen(); drawHours(); RS.slot = null; resaDraw();
+    }
+    if (GGKit.live) GGKit.embed($("#resa"), "resa");
+  }
+  document.addEventListener("gg:data", (e) => { try { ggSync(e.detail); } catch (x) { console.warn("Growth Gusto", x); } });
+  if (window.GGKit && GGKit.data()) ggSync(GGKit.data());
 
   watchRv();
 })();

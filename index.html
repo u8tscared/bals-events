@@ -8,8 +8,10 @@
 <meta name="description" content="BAL'S, cuisine antillaise et ultramarine à Lyon 2 : bokits, accras, colombo, bowls. Commande à emporter, réservation, traiteur pour mariages, entreprises et salons, épicerie fine créole.">
 <meta name="theme-color" content="#0c3f44">
 <meta name="robots" content="noindex, nofollow">
-<!-- Growth Gusto : identifiant de l'établissement le jour où BAL'S a son compte (vide = démo reliée à l'admin Growth Gusto) -->
+<!-- Growth Gusto (w/gg-site-kit.js, docs/SITES-RELIES.md) : gg-r = l'identifiant de l'établissement le jour où BAL'S a son compte ;
+     vide, le site suit la démo de BAL'S (canal gg-demo) : carte, boutique, horaires et annonce changés dans la démo arrivent ici en direct -->
 <meta name="gg-r" content="">
+<meta name="gg-demo" content="bals-events">
 <link rel="icon" type="image/png" href="assets/img/logo-bals-events-sm.png">
 <link rel="apple-touch-icon" href="assets/img/logo-bals-events-sm.png">
 <meta property="og:title" content="BAL'S · Une invitation au voyage, au cœur de Lyon">
@@ -72,6 +74,7 @@
   <img class="leaf l2" src="assets/img/leaves.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <div>
+      <p class="gg-notice" data-gg="notice" role="status" hidden></p>
       <span class="kick rv">Restaurant · Traiteur · Épicerie créole</span>
       <h1 class="rv">Bien plus qu'une cuisine, <em>une invitation au voyage.</em></h1>
       <p class="lead rv">Toute la richesse des saveurs antillaises et ultramarines, au cœur de Lyon 2. Une cuisine authentique, généreuse, préparée avec passion : du déjeuner gourmand à vos plus grands événements.</p>
@@ -193,7 +196,7 @@
   </div>
 </section>
 
-<section class="sec resa on-dark" id="reserver">
+<section class="sec resa on-dark" id="reserver" data-gg-block="resa">
   <div class="bg"><img src="assets/img/palmier.webp" alt="" loading="lazy"></div>
   <div class="wrap">
     <div class="resa-side rv">
@@ -244,7 +247,7 @@
       <div class="ic-card rv"><h3>Horaires</h3><ul class="hours" id="hours"></ul><span class="note">Sur place · à emporter · en livraison</span></div>
       <div class="ic-card rv"><h3>Contact</h3>
         <a class="link" href="https://maps.google.com/?q=16+rue+G%C3%A9n%C3%A9ral+Plessier+69002+Lyon" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>16 rue Général Plessier, 69002 Lyon</a>
-        <a class="link" href="tel:+33615084371"><svg><use href="#i-phone"/></svg>06 15 08 43 71</a>
+        <a class="link" href="tel:+33615084371" data-gg-href="tel"><svg><use href="#i-phone"/></svg>06 15 08 43 71</a>
         <a class="link" href="https://www.instagram.com/bals_events/" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg>@bals_events</a>
         <a class="link" href="https://www.facebook.com/balsevents" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>balsevents</a>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn sm" data-cart>Commander</button><a class="btn ghost sm" href="#reserver">Réserver</a></div>
@@ -265,7 +268,7 @@
     </div>
     <div class="bot"><span>© <span id="yr">2026</span> BAL'S · Restaurant, épicerie, traiteur</span><span>Allergènes : demandez-nous · Paiement au retrait</span></div>
   </div>
-  <div class="ft-gg"><a href="https://growthgusto.fr/?utm_source=bals-events&amp;utm_medium=footer&amp;utm_campaign=propulse-par" target="_blank" rel="noopener"><span class="k">Propulsé par</span><span class="gl"><span class="mk"><svg viewBox="-2 -2 100 100" width="18" height="18" aria-hidden="true"><g transform="translate(-2 -2.33)" fill="none" stroke-linejoin="miter" stroke-miterlimit="4"><g transform="translate(4 4.67)" stroke="#C9B9FF"><path d="M86 16H50A34 34 0 0 0 25.96 74.04" stroke-width="14"/><path d="M40.5 83.5 80 44M52 42h30v30" stroke-width="12.5"/></g><g stroke="#5B2BFF"><path d="M86 16H50A34 34 0 0 0 25.96 74.04" stroke-width="14"/><path d="M40.5 83.5 80 44M52 42h30v30" stroke-width="12.5"/></g></g></svg></span><b>Growth<i>Gusto</i></b></span></a></div>
+  <div class="ft-gg" data-gg-propulse><a href="https://growthgusto.fr/?utm_source=bals-events&amp;utm_medium=footer&amp;utm_campaign=propulse-par" target="_blank" rel="noopener"><span class="k">Propulsé par</span><span class="gl"><span class="mk"><svg viewBox="-2 -2 100 100" width="18" height="18" aria-hidden="true"><g transform="translate(-2 -2.33)" fill="none" stroke-linejoin="miter" stroke-miterlimit="4"><g transform="translate(4 4.67)" stroke="#C9B9FF"><path d="M86 16H50A34 34 0 0 0 25.96 74.04" stroke-width="14"/><path d="M40.5 83.5 80 44M52 42h30v30" stroke-width="12.5"/></g><g stroke="#5B2BFF"><path d="M86 16H50A34 34 0 0 0 25.96 74.04" stroke-width="14"/><path d="M40.5 83.5 80 44M52 42h30v30" stroke-width="12.5"/></g></g></svg></span><b>Growth<i>Gusto</i></b></span></a></div>
 </footer>
 
 <nav class="mbar" aria-label="Raccourcis">
@@ -292,5 +295,6 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/gg-link.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="https://app.growthgusto.fr/w/gg-site-kit.js" defer></script>
 </body>
 </html>
