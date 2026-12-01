@@ -478,3 +478,10 @@ textarea.inp { min-height: 96px; resize: vertical; }
   .toast { bottom: calc(100px + env(safe-area-inset-bottom)); }
   .modes { grid-template-columns: 1fr; }
 }
+
+/* Growth Gusto (w/gg-signe.js) : le coin reste en haut à droite sur téléphone, seul dans la barre avec l'ouverture */
+@media (max-width: 640px) {
+  .strip .wrap { justify-content: space-between; }
+  .strip .soc { display: flex; }
+  .strip .soc > a { display: none; }
+}

@@ -147,7 +147,7 @@
       ${DR.mode === "livraison" ? `<div class="fld"><label for="oAddr">Adresse de livraison</label><input class="inp" id="oAddr" autocomplete="street-address" value="${esc(WHO.addr || "")}"></div>` : ""}
       <div class="fld"><label for="oNote">Une précision ?</label><textarea class="inp" id="oNote" placeholder="Sans piment, sauce à part, allergie…"></textarea></div>
       <div class="ic-card" style="padding:16px;box-shadow:none;gap:6px"><b>Paiement au ${DR.mode === "livraison" ? "livreur" : "retrait"}</b><span class="note">Carte bancaire, espèces ou titres-restaurant.</span></div>`;
-    $("#drF").innerHTML = `<div class="tot"><span>À régler</span><b>${eur(total() + (DR.mode === "livraison" ? 3.5 : 0))}</b></div><div class="row2"><button class="btn ghost" data-back>Retour</button><button class="btn or" data-send>Envoyer ma commande</button></div><div class="live"><span class="gg">${GG_MARK(13)}</span>Transmise en direct à la cuisine de BAL'S</div>`;
+    $("#drF").innerHTML = `<div class="tot"><span>À régler</span><b>${eur(total() + (DR.mode === "livraison" ? 3.5 : 0))}</b></div><div class="row2"><button class="btn ghost" data-back>Retour</button><button class="btn or" data-send>Envoyer ma commande</button></div>${ggSign("commande")}`;
     $("[data-back]", dr).addEventListener("click", () => { DR.step = 1; draw(); });
     $("[data-send]", dr).addEventListener("click", sendOrder);
   }
@@ -166,9 +166,9 @@
     Object.keys(CART).forEach((k) => delete CART[k]); saveCart(); badge(); DR.step = 3;
     $("#drT").textContent = "Merci !";
     $("#drB").innerHTML = `<div class="done"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <h3>Commande envoyée</h3><p>Elle vient d'arriver en cuisine. ${DR.mode === "livraison" ? "Livraison prévue" : "À retirer"} <b>${esc(dayLabel(d).toLowerCase())} à ${hmFr(DR.slot)}</b>${DR.mode === "livraison" ? "" : " au 16 rue Général Plessier"}.</p><span class="ref">COMMANDE ${r.ref}</span>
+      <h3>Commande envoyée</h3><p>Elle vient d'arriver en cuisine. ${DR.mode === "livraison" ? "Livraison prévue" : "À retirer"} <b>${esc(dayLabel(d).toLowerCase())} à ${hmFr(DR.slot)}</b>${DR.mode === "livraison" ? "" : " au 16 rue Général Plessier"}.</p>${ggRef("COMMANDE", r.ref)}
       <p class="note">Une question ? Appelez-nous au 06 15 08 43 71.</p></div>`;
-    $("#drF").innerHTML = `<button class="btn block" data-close2>Retour au site</button><div class="live"><span class="gg">${GG_MARK(13)}</span>Commande reçue par BAL'S avec Growth Gusto</div>`;
+    $("#drF").innerHTML = `<button class="btn block" data-close2>Retour au site</button>`;
     $("[data-close2]", dr).addEventListener("click", () => { closeDr(); DR.step = 0; });
   }
   badge();
@@ -207,8 +207,7 @@
     btn.disabled = false; btn.firstChild.textContent = "Recevoir mon devis personnalisé";
     if (!r.ok) return toast("Le réseau ne répond pas. Réessayez, ou appelez-nous au 06 15 08 43 71.");
     openModal(`<div class="done"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Demande envoyée</h3>
-      <p>Merci ${esc(name.split(" ")[0])} ! Nous préparons votre devis pour <b>${SIM.nn} invités</b> et vous l'envoyons sous 24 h à ${esc(mail)}.</p><span class="ref">DEVIS ${r.ref}</span>
-      <div class="live"><span class="gg">${GG_MARK(13)}</span>Reçue par BAL'S avec Growth Gusto</div></div>`);
+      <p>Merci ${esc(name.split(" ")[0])} ! Nous préparons votre devis pour <b>${SIM.nn} invités</b> et vous l'envoyons sous 24 h à ${esc(mail)}.</p>${ggRef("DEVIS", r.ref, 1)}</div>`);
     ["simMsg"].forEach((id) => ($("#" + id).value = ""));
   });
 
@@ -248,8 +247,7 @@
     if (!r.ok) return toast("Le réseau ne répond pas. Réessayez, ou appelez-nous au 06 15 08 43 71.");
     const d = new Date(RS.day + "T12:00:00");
     openModal(`<div class="done"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <h3>${RS.kind === "priv" ? "Demande envoyée" : "C'est noté !"}</h3><p>${RS.kind === "priv" ? `Votre demande de privatisation pour <b>${RS.pax} invités</b>, ${esc(dayLabel(d).toLowerCase())} à ${hmFr(RS.slot)}, est arrivée chez BAL'S. Nous vous rappelons très vite.` : `Une table pour <b>${RS.pax}</b>, ${esc(dayLabel(d).toLowerCase())} à <b>${hmFr(RS.slot)}</b>. À très vite chez BAL'S !`}</p><span class="ref">RÉSERVATION ${r.ref}</span>
-      <div class="live"><span class="gg">${GG_MARK(13)}</span>Reçue par BAL'S avec Growth Gusto</div></div>`);
+      <h3>${RS.kind === "priv" ? "Demande envoyée" : "C'est noté !"}</h3><p>${RS.kind === "priv" ? `Votre demande de privatisation pour <b>${RS.pax} invités</b>, ${esc(dayLabel(d).toLowerCase())} à ${hmFr(RS.slot)}, est arrivée chez BAL'S. Nous vous rappelons très vite.` : `Une table pour <b>${RS.pax}</b>, ${esc(dayLabel(d).toLowerCase())} à <b>${hmFr(RS.slot)}</b>. À très vite chez BAL'S !`}</p>${ggRef("RÉSERVATION", r.ref)}</div>`);
   });
 
   /* ───── modale ───── */
