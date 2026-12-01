@@ -98,14 +98,15 @@
     poll(rf);
   }
   const val = (f) => (f ? f.stringValue ?? (f.integerValue != null ? +f.integerValue : f.doubleValue ?? f.booleanValue ?? null) : null);
-  function chime() { try { const A = new (window.AudioContext || window.webkitAudioContext)(); [660, 880].forEach((f, i) => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.0001, A.currentTime + i * .18); g.gain.exponentialRampToValueAtTime(.1, A.currentTime + i * .18 + .02); g.gain.exponentialRampToValueAtTime(.0001, A.currentTime + i * .18 + .5); o.connect(g).connect(A.destination); o.start(A.currentTime + i * .18); o.stop(A.currentTime + i * .18 + .55); }); } catch (e) {} }
+  /* les vrais sons Growth Gusto (sons/, Material) : « prête » sonne ready, le reste notif */
+  function chime(st) { try { const a = new Audio(`${APP}/sons/${/prete|nouvelle|en ligne|confirme/.test(st || "") ? "ready" : "notif"}.mp3`); a.volume = 0.8; a.play().catch(() => {}); } catch (e) {} }
   async function poll(rf) {
     const T = TRK[rf]; if (!T) return;
     try {
       const r = await fetch(`${DOCS}/track/${T.id}?key=${KEY}`, { cache: "no-store" });
       if (r.ok) { const F = (await r.json()).fields || {}; const st = val(F.st) || "";
         ["okSlot", "okMsg", "why"].forEach((k) => { T[k] = val(F[k]) || ""; });
-        if (st && st !== T.st) { const was = T.st; T.st = st; paint(rf); if (was) { chime(); try { navigator.vibrate && navigator.vibrate([40, 30, 40]); } catch (e) {} } } }
+        if (st && st !== T.st) { const was = T.st; T.st = st; paint(rf); if (was) { chime(st); try { navigator.vibrate && navigator.vibrate([40, 30, 40]); } catch (e) {} } } }
     } catch (e) {}
     const end = /servie|annul|refus|abandon|arrive|noshow/.test(T.st) || Date.now() - T.at > 3 * 3600e3;
     if (!end) setTimeout(() => poll(rf), document.hidden ? 20000 : 5000);
