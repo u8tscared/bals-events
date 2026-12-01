@@ -9,7 +9,7 @@
   const off = /[?&]gg=off\b/.test(location.search);
   const ref = () => { const A = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; let s = ""; const r = new Uint32Array(5); crypto.getRandomValues(r); r.forEach((x) => (s += A[x % A.length])); return s; };
 
-  async function send(kind, data) {
+  async function post(kind, data) {
     const id = ref(), at = Date.now();
     const p = JSON.stringify({ ...data, ref: id, src: location.hostname || "site" }).slice(0, 7900);
     if (off) { await new Promise((r) => setTimeout(r, 600)); return { ok: true, ref: id, demo: true }; }
@@ -22,5 +22,15 @@
       return { ok: true, ref: id };
     } catch (e) { clearTimeout(t); console.warn("Growth Gusto", e); return { ok: false, ref: id }; }
   }
+  /* la signature Growth Gusto (w/gg-signe.js) : le bouton cliqué montre le G qui tourne et « Envoi sécurisé » pendant l'envoi */
+  async function send(kind, data) {
+    const S = window.GGSigne, b = S && S.lastButton(), t0 = Date.now();
+    if (b) S.busy(b, true);
+    try { const r = await post(kind, data); const w = 650 - (Date.now() - t0); if (b && w > 0) await new Promise((ok) => setTimeout(ok, w)); return r; }
+    finally { if (b) S.busy(b, false); }
+  }
+  /* le tampon « Vérifiée par Growth Gusto » sur la confirmation, la signature sous un bouton (rien si gg-signe.js manque) */
+  window.ggRef = (word, ref, m) => (window.GGSigne ? GGSigne.stamp(ref, { solo: true, m: !!m }) : `<span class="ref">${word} ${ref}</span>`);
+  window.ggSign = (kind) => (window.GGSigne ? GGSigne.sign(kind, { center: true }) : "");
   window.GGLink = { send, off };
 })();
