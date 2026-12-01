@@ -478,3 +478,10 @@ textarea.inp { min-height: 96px; resize: vertical; }
   .toast { bottom: calc(100px + env(safe-area-inset-bottom)); }
   .modes { grid-template-columns: 1fr; }
 }
+
+/* Growth Gusto (w/gg-site-kit.js) : l'annonce du moment, réglée dans l'app ; un plat épuisé */
+.gg-notice { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 9px 16px 9px 12px; border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); font: 600 14px/1.35 var(--body); color: var(--ink); max-width: 100%; }
+.gg-notice::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px rgba(217, 87, 59, .16); }
+.gg-notice[hidden] { display: none; }
+.tg.out { background: var(--coral); color: #fff; }
+.dish.is-out { opacity: .6; }

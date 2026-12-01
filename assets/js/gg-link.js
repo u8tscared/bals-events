@@ -1,7 +1,7 @@
 /* BAL'S × Growth Gusto : ce que le site envoie à Growth Gusto (commande, réservation, demande de devis).
    Aujourd'hui (démo commerciale) : chaque envoi arrive en direct dans la démo Growth Gusto de BAL'S, ouverte depuis l'admin Growth Gusto.
    Le jour où BAL'S a son compte : <meta name="gg-r" content="<identifiant de l'établissement>"> et les mêmes envois passent par les
-   pages de Growth Gusto (commande en ligne, réservation), sans rien changer au site. ?gg=off coupe la liaison (maquette seule). */
+   pages de Growth Gusto (commande en ligne, réservation), sans rien changer au site (w/gg-site-kit.js GGKit.send). ?gg=off coupe la liaison (maquette seule). */
 (function () {
   "use strict";
   const PROJECT = "growth-gusto", KEY = "AIzaSyDHXVawSF20v0orKpr7CpazVkOFQ9F58o0", CHAN = "bals-events";
@@ -10,6 +10,8 @@
   const ref = () => { const A = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; let s = ""; const r = new Uint32Array(5); crypto.getRandomValues(r); r.forEach((x) => (s += A[x % A.length])); return s; };
 
   async function send(kind, data) {
+    /* l'établissement est en direct (<meta name="gg-r">, w/gg-site-kit.js) : la commande part dans Growth Gusto, la réservation s'y fait */
+    if (window.GGKit && GGKit.live) { const r = await GGKit.send(kind, data); if (r) return r; }
     const id = ref(), at = Date.now();
     const p = JSON.stringify({ ...data, ref: id, src: location.hostname || "site" }).slice(0, 7900);
     if (off) { await new Promise((r) => setTimeout(r, 600)); return { ok: true, ref: id, demo: true }; }
@@ -22,5 +24,5 @@
       return { ok: true, ref: id };
     } catch (e) { clearTimeout(t); console.warn("Growth Gusto", e); return { ok: false, ref: id }; }
   }
-  window.GGLink = { send, off };
+  window.GGLink = { send, off, live: () => !!(window.GGKit && GGKit.live) };
 })();
